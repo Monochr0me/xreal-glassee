@@ -102,7 +102,7 @@ Nothing in system settings is changed, so there is nothing to restore if the app
 ## Compatibility
 
 - Requires Android 14 or newer.
-- Tested on an OPPO Find N6 (Android 16, ColorOS) with XREAL One glasses.
+- Tested on an OPPO X9 Ultra (Android 17, ColorOS) with XREAL One Pro glasses.
 - Should work with any glasses or USB-C display that shows up as a mirrored external display.
   Reports from other phones are welcome. Some manufacturer builds may ignore the "skip screenshot" flag,
   in which case the glasses would go black too; double-tap again to undo.

@@ -1,0 +1,59 @@
+plugins { id 'com.android.application' }
+
+// Optional release signing: create keystore.properties in the project root (it is git-ignored):
+//   storeFile=/path/to/my.jks
+//   storePassword=...
+//   keyAlias=...
+//   keyPassword=...
+def keystoreFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystoreFile.exists()) {
+    keystoreFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace 'com.esfle.glassesmode'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.esfle.glassesmode'
+        minSdk 34
+        targetSdk 36
+        versionCode 5
+        versionName '0.5'
+    }
+
+    buildFeatures { buildConfig true }
+
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            release {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // Not debuggable. Without keystore.properties the release APK is left unsigned.
+            if (keystoreFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Lets the app use the hidden "built-in screen only" flag on its own black layer.
+    implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:6.1'
+
+    testImplementation 'junit:junit:4.13.2'
+}

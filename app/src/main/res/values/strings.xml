@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Xreal Glasses</string>
+    <string name="tile_label">Xreal Glasses</string>
+    <string name="settings_label">Xreal Glasses settings</string>
+    <string name="a11y_description">Turns off the phone\'s own screen and touch while your AR glasses are plugged in. Only the volume keys are watched, and only while glasses are connected. It never reads screen content, and the app has no internet access.</string>
+</resources>

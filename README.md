@@ -156,8 +156,12 @@ Debug builds contain an extra adb test hook (see [Building](#building)); release
 
 ## Compatibility and testing
 
-- Tested on an **OPPO Find X9 Ultra (ColorOS 17)** with **XREAL One Pro** glasses. The original version (0.4) was
-  tested by its author on an OPPO Find N6.
+- The original version (0.4) was tested on an **OPPO Find N6** by its author, and on an **OPPO Find X9 Ultra
+  (ColorOS 17)** with **XREAL One Pro** glasses.
+- This version keeps that core: the black layer, touch blocking, orientation lock and glasses detection are largely
+  the original code. Everything added on top of it (settings, Quick Settings tile, automatic start, extra volume
+  triggers, safety exits, touch mode and touch circles, the new screens) **has not been confirmed on a phone yet**.
+  Reports are welcome.
 - Should work with any glasses or USB-C display that shows up as a mirrored external display. Reports from other phones
   are welcome. Some manufacturer builds may ignore the "skip screenshot" flag, in which case the glasses go black too.
 - The volume-button logic has automated unit tests. Everything that talks to Android (black layer, overlay, touch mode,
